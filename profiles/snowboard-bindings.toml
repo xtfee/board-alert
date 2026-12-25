@@ -1,0 +1,123 @@
+# Bindings for a camber twin with standard inserts, boots EU 42.5 / US 9.5 / 27.5 cm.
+title = "Snowboard bindings"
+
+[search]
+max_price = 500
+deal_price = 350
+title_must = 'wi[aą]za|binding'
+# Only titles that cannot be a pair of snowboard bindings.
+title_never = '''
+  ^\W*(\w+\s+)?deska\b | \bnart\w* | narciars | \bnarty\b | biegow | biegówk | \bsns\b | \bnnn\b | skitur | splitboard |
+  tyrolia | rottefella | sukien | sukni | bluzk | \btop\b | zasłon | firan | wakeboard | zbrojeni
+'''
+
+[search.queries]
+olx = ["wiązania snowboardowe", "wiązania snowboard", "wiązania burton", "wiązania union"]
+vinted = ["wiązania snowboardowe", "wiązania burton", "wiązania union", "snowboard bindings"]
+
+[assessor]
+backends = ["codex", "rules"]   # tried in order; the next one is used when the previous one fails
+batch_size = 10
+notify_unsure = false           # true = also send listings whose size has to be asked about
+
+# ---- facts the model extracts --------------------------------------------------------------
+
+[[fields]]
+name = "item"
+type = "enum"
+values = ["bindings", "board_set", "part", "bulk", "ski", "other", "unknown"]
+help = """What is sold. bindings = a pair of snowboard bindings on their own. board_set = a board,
+with or without bindings. part = discs, straps, highbacks, keys, pins. bulk = sold only
+several pairs at a time, for example to rental shops. ski = any ski binding."""
+
+[[fields]]
+name = "size_letters"
+type = "list"
+values = ["XS", "S", "S/M", "M", "M/L", "L", "L/XL", "XL"]
+help = """Letter sizes of the bindings that are for sale, all of them if a shop offers several.
+Copy only sizes written in the ad ("M L", "M\\L" and "M-L" mean M/L; "M, L, XL" means three
+sizes). Never derive a letter from the model or from a boot size. Empty if none is written."""
+
+[[fields]]
+name = "boot_ranges"
+type = "ranges"
+help = """Boot sizes the seller says the bindings fit, one entry per offered size. EU sizes are
+about 34-50, US 4-15, cm (mondo) 22-32: fix an obviously wrong unit ("40-43.5 cm" is EU).
+"max 42" = from null, to 42. "43+" = from 43, to null. "43/44" = 43 to 44. If the seller says a
+size inside the range turned out too tight, lower the upper end. Do not include the seller's own
+boot size, board length, or ranges you know only from a size chart. Empty if none is written."""
+
+[[fields]]
+name = "size_quotes"
+type = "quotes"
+help = """The short fragments of the ad that the size letters and boot ranges come from, each one
+copied character for character from a single place. Empty if the ad states no size."""
+
+[[fields]]
+name = "mount"
+type = "enum"
+values = ["disc", "est_only", "unknown"]
+help = """est_only = fits only boards with the Burton Channel (Burton EST versions, "tylko
+Channel"). disc = fits 4x4 / 2x4 inserts, including Burton Re:Flex. unknown if unclear."""
+
+[[fields]]
+name = "entry"
+type = "enum"
+values = ["straps", "rear_entry", "step_on", "step_in", "hard_boot", "unknown"]
+help = """rear_entry = Flow, Fastec, Cinch, Supermatic: works with normal boots. step_on /
+step_in = needs special boots with cleats. hard_boot = plate or step-in
+bindings for hard alpine boots. A seller switching to Step On is selling the old ones."""
+
+[[fields]]
+name = "audience"
+type = "enum"
+values = ["men_or_unisex", "women", "kids", "unknown"]
+help = """Use the ad and your knowledge of the model name (for example Burton Citizen, Lexa and
+Escapade, Union Juliet, K2 Cinch Tryst and Flow Mayon are women's models)."""
+
+[[fields]]
+name = "state"
+type = "enum"
+values = ["ok", "incomplete", "broken", "unknown"]
+help = """incomplete = something needed to ride is missing, for example no mounting discs.
+broken = damaged so that it cannot be ridden. Normal wear is ok."""
+
+[[fields]]
+name = "flex"
+type = "number"
+help = """Stiffness from 1 to 10: from the ad, otherwise the maker's rating if you know this model
+well, otherwise null."""
+
+# ---- what the facts must look like ---------------------------------------------------------
+
+[[rules]]
+field = "item"
+accept = ["bindings"]
+
+[[rules]]
+ranges = "boot_ranges"
+letters = "size_letters"
+want = { eu = 42.5, us = 9.5, cm = 27.5 }
+accept_letters = ["M", "M/L"]
+slack_below = 0.5
+
+[[rules]]
+field = "mount"
+reject = ["est_only"]
+
+[[rules]]
+field = "entry"
+reject = ["step_on", "step_in", "hard_boot"]
+
+[[rules]]
+field = "audience"
+reject = ["women", "kids"]
+
+[[rules]]
+field = "state"
+reject = ["broken", "incomplete"]
+
+[prefer]                        # nice to have: marked with a star
+field = "flex"
+from = 4
+to = 6

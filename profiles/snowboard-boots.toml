@@ -1,0 +1,75 @@
+# A second profile, to show that new gear needs only a new file. Boots for a 27.5 cm foot.
+title = "Snowboard boots"
+
+[search]
+max_price = 450
+deal_price = 250
+title_must = '\bbuty?\b|\bboots?\b'
+title_never = '\bnarciarsk\w* | \bnart\w* | ^\W*(\w+\s+)?deska\b | trekking | narty | łyżw | rolk'
+
+[search.queries]
+olx = ["buty snowboardowe 42,5", "buty snowboardowe 27,5"]
+vinted = ["buty snowboardowe 42,5", "snowboard boots 27,5"]
+
+[assessor]
+backends = ["codex"]
+
+[[fields]]
+name = "item"
+type = "enum"
+values = ["boots", "set", "part", "ski", "other", "unknown"]
+help = "What is sold. boots = a pair of snowboard boots on their own. set = boots with a board or bindings."
+
+[[fields]]
+name = "size_letters"
+type = "list"
+values = ["XS", "S", "M", "L", "XL"]
+help = "Letter sizes written in the ad; boots rarely have them. Usually empty."
+
+[[fields]]
+name = "sizes"
+type = "ranges"
+help = """Boot size as written in the ad, from = to for a single size, one entry per size system.
+cm is the insole or mondo length. Empty if none is written."""
+
+[[fields]]
+name = "size_quotes"
+type = "quotes"
+help = """The short fragments of the ad that the sizes come from, each one copied character for
+character from a single place. Empty if the ad states no size."""
+
+[[fields]]
+name = "audience"
+type = "enum"
+values = ["men_or_unisex", "women", "kids", "unknown"]
+help = "Use the ad and your knowledge of the model name."
+
+[[fields]]
+name = "lacing"
+type = "enum"
+values = ["laces", "boa", "speed_lace", "unknown"]
+help = "How the boot closes."
+
+[[fields]]
+name = "state"
+type = "enum"
+values = ["ok", "broken", "unknown"]
+help = "broken = the sole is coming off, the shell is cracked or the closure does not work. Wear is ok."
+
+[[rules]]
+field = "item"
+accept = ["boots"]
+
+[[rules]]
+ranges = "sizes"
+letters = "size_letters"
+want = { eu = 42.5, us = 9.5, cm = 27.5 }
+accept_letters = []
+
+[[rules]]
+field = "audience"
+reject = ["women", "kids"]
+
+[[rules]]
+field = "state"
+reject = ["broken"]

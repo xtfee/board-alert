@@ -1,0 +1,201 @@
+{
+ "demo:1": {
+  "item": "bindings",
+  "size_letters": [
+   "M/L"
+  ],
+  "boot_ranges": [],
+  "size_quotes": [
+   "Rozmiar M/L"
+  ],
+  "mount": "unknown",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": 6
+ },
+ "demo:2": {
+  "item": "bindings",
+  "size_letters": [
+   "M"
+  ],
+  "boot_ranges": [
+   {
+    "system": "eu",
+    "from": 37,
+    "to": 41
+   }
+  ],
+  "size_quotes": [
+   "M",
+   "od 37 do 41"
+  ],
+  "mount": "unknown",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": 5
+ },
+ "demo:3": {
+  "item": "bindings",
+  "size_letters": [
+   "L"
+  ],
+  "boot_ranges": [
+   {
+    "system": "cm",
+    "from": 26.5,
+    "to": 28.5
+   }
+  ],
+  "size_quotes": [
+   "rozm L",
+   "26.5-28.5"
+  ],
+  "mount": "unknown",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": 6
+ },
+ "demo:4": {
+  "item": "bindings",
+  "size_letters": [
+   "M"
+  ],
+  "boot_ranges": [],
+  "size_quotes": [
+   "Rozmiar wiązań - M"
+  ],
+  "mount": "unknown",
+  "entry": "rear_entry",
+  "audience": "women",
+  "state": "ok",
+  "flex": 5
+ },
+ "demo:5": {
+  "item": "bindings",
+  "size_letters": [
+   "M",
+   "L",
+   "XL"
+  ],
+  "boot_ranges": [
+   {
+    "system": "eu",
+    "from": 39,
+    "to": 42
+   },
+   {
+    "system": "eu",
+    "from": 42,
+    "to": 44
+   },
+   {
+    "system": "eu",
+    "from": 44,
+    "to": 46
+   }
+  ],
+  "size_quotes": [
+   "Rozmiary: M (na buta 39-42) L (na buta 42-44) XL (na buta 44-46)"
+  ],
+  "mount": "unknown",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": null
+ },
+ "demo:6": {
+  "item": "bindings",
+  "size_letters": [
+   "M"
+  ],
+  "boot_ranges": [],
+  "size_quotes": [
+   "M",
+   "pasują tylko do desek z szyną Channel"
+  ],
+  "mount": "est_only",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": 6
+ },
+ "demo:7": {
+  "item": "bindings",
+  "size_letters": [
+   "M/L"
+  ],
+  "boot_ranges": [],
+  "size_quotes": [
+   "M/L"
+  ],
+  "mount": "unknown",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": null
+ },
+ "demo:8": {
+  "item": "bindings",
+  "size_letters": [],
+  "boot_ranges": [],
+  "size_quotes": [],
+  "mount": "unknown",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": 6
+ },
+ "demo:10": {
+  "item": "part",
+  "size_letters": [],
+  "boot_ranges": [],
+  "size_quotes": [
+   "rozmiar M"
+  ],
+  "mount": "disc",
+  "entry": "unknown",
+  "audience": "unknown",
+  "state": "ok",
+  "flex": null
+ },
+ "demo:11": {
+  "item": "bindings",
+  "size_letters": [
+   "S"
+  ],
+  "boot_ranges": [
+   {
+    "system": "eu",
+    "from": 35,
+    "to": 38
+   }
+  ],
+  "size_quotes": [
+   "rozmiar S",
+   "Na buty 35-38"
+  ],
+  "mount": "unknown",
+  "entry": "straps",
+  "audience": "unknown",
+  "state": "ok",
+  "flex": null
+ },
+ "demo:12": {
+  "item": "bindings",
+  "size_letters": [
+   "M"
+  ],
+  "boot_ranges": [],
+  "size_quotes": [
+   "M"
+  ],
+  "mount": "est_only",
+  "entry": "straps",
+  "audience": "men_or_unisex",
+  "state": "ok",
+  "flex": 7
+ }
+}
